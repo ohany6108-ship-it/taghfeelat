@@ -15,7 +15,7 @@
   const SESSION_OWNER_KEY = 'taghfeelat_owner_session';
 
   // ضع Google OAuth Client ID الخاص بك هنا للربط الدائم لجميع الأجهزة:
-  const DEFAULT_GOOGLE_CLIENT_ID = '';
+  const DEFAULT_GOOGLE_CLIENT_ID = '731970529504-0c2lqcjtds47ie6uhpumh0c23pagae5o.apps.googleusercontent.com';
   // الإيميلات المصرح لها برؤية لوحة التحكم فقط بعد تسجيل الدخول بـ Google:
   const DEFAULT_ADMIN_EMAILS = ['ohany6108@gmail.com'];
   // رمز المالك السري (لا يظهر في الواجهة لأي مستخدم):
