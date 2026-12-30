@@ -105,7 +105,7 @@
     };
   }
 
-  let state = loadState();
+  let state = null;
   let activeCategory = 'الكل';
   let searchQuery = '';
   let currentView = 'gallery';
@@ -128,16 +128,22 @@
       // Fallback to defaults if storage corrupted
     }
     const fresh = defaultState();
-    saveState(fresh);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    } catch (_) {}
     return fresh;
   }
+
+  state = loadState();
 
   function saveState(next = state) {
     state = next;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      showToast('مساحة التخزين ممتلئة — جرب حذف صور قديمة أو رفع صور أصغر.', 'danger');
+      if (document.getElementById('toast-container')) {
+        showToast('مساحة التخزين ممتلئة — جرب حذف صور قديمة أو رفع صور أصغر.', 'danger');
+      }
     }
   }
 
@@ -421,12 +427,22 @@
       input.type = input.type === 'password' ? 'text' : 'password';
     });
 
+    function normalizeDigits(str) {
+      return (str || '')
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .trim();
+    }
+
     form.addEventListener('submit', e => {
       e.preventDefault();
-      const val = input.value.trim();
-      if (val === state.settings.sitePassword) {
+      const val = normalizeDigits(input.value);
+      const expected = normalizeDigits(state.settings.sitePassword);
+      if (val === expected) {
         errorEl.classList.add('hidden');
-        sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+        try {
+          sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+        } catch (_) {}
         input.value = '';
         showToast('تم فتح القفل بنجاح', 'success');
         routeApp();
