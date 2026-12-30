@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تغفيلات | معرض صور خاص ومحمي</title>
+  <meta name="description" content="موقع تغفيلات: ألبوم صور خاص بنظام حماية ضد التقاط الشاشة وتسجيلها مع تسجيل دخول Google ولوحة تحكم لإدارة الصور والمستخدمين." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Print Block Message -->
+  <div class="print-warning">
+    ⚠️ غير مسموح بطباعة أو تصوير محتوى موقع تغفيلات
+  </div>
+
+  <!-- Anti-Screenshot / Anti-Recording Shield -->
+  <div id="security-shield" class="security-shield hidden" role="alert">
+    <div class="shield-content">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 8v4"/>
+        <path d="M12 16h.01"/>
+      </svg>
+      <h2>تم تفعيل درع الحماية</h2>
+      <p id="shield-reason">تم إخفاء الصور مؤقتاً لحماية المحتوى من التقاط أو تسجيل الشاشة.</p>
+      <button id="shield-resume-btn" class="btn btn-primary btn-lg">العودة إلى تغفيلات</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1) Password Gate Screen (with attached padlock hero image)
+       ====================================================================== -->
+  <section id="gate-screen" class="gate-screen">
+    <div class="gate-layout">
+      <div class="gate-hero">
+        <img src="assets/lock-hero.jpg" alt="شخصية تغفيلات مع قفل الحماية" class="gate-hero-img" />
+      </div>
+
+      <div class="gate-card" id="gate-card">
+        <div class="brand-mark">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <span style="font-size:0.86rem; font-weight:700; color:var(--accent-cyan);">نظام حماية خاص</span>
+        </div>
+
+        <h1 class="gate-title">تغفيلات</h1>
+        <p class="gate-subtitle">الموقع محمي بكلمة مرور ضد التقاط أو تسجيل الشاشة. أدخل كلمة السر للمتابعة.</p>
+
+        <form id="gate-form" autocomplete="off">
+          <div class="field-group">
+            <label for="gate-password" class="field-label">كلمة المرور</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="gate-password"
+                class="input password-input"
+                placeholder="••••"
+                inputmode="numeric"
+                required
+              />
+              <button type="button" id="toggle-password-vis" class="password-toggle" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار أو إخفاء كلمة المرور">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="gate-error" class="gate-error hidden">كلمة المرور غير صحيحة، حاول مرة أخرى</div>
+
+          <button type="submit" id="gate-submit-btn" class="btn btn-primary btn-lg btn-block">
+            دخول إلى الموقع
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5"/>
+              <path d="M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="gate-notes">
+          <span class="gate-note-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            منع التصوير والطباعة
+          </span>
+          <span class="gate-note-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+            تسجيل دخول Google
+          </span>
+          <span class="gate-note-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/><path d="M12 8v4l3 3"/></svg>
+            علامة مائية باسم المستخدم
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2) Google Sign-In Screen
+       ====================================================================== -->
+  <section id="auth-screen" class="center-screen hidden">
+    <div class="auth-card">
+      <img src="assets/lock-hero.jpg" alt="شعار تغفيلات" class="auth-thumb" />
+      <h2 class="auth-title">تسجيل الدخول إلى تغفيلات</h2>
+      <p class="auth-desc">لضمان حماية الصور وتطبيق العلامة المائية باسمك، يرجى تسجيل الدخول بحساب Google.</p>
+
+      <button type="button" id="google-signin-btn" class="btn-google">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+          <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+          <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+          <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+        </svg>
+        <span>تسجيل الدخول باستخدام Google</span>
+      </button>
+
+      <div id="real-gis-container" class="real-gis-slot"></div>
+
+      <div class="auth-footer">
+        <button type="button" id="relock-from-auth" class="btn btn-ghost btn-sm">قفل الموقع والعودة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3) Banned User Screen
+       ====================================================================== -->
+  <section id="ban-screen" class="center-screen hidden">
+    <div class="ban-card">
+      <div class="ban-icon-circle">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+        </svg>
+      </div>
+      <h2 class="ban-title">تم حظر حسابك من الدخول</h2>
+      <p style="color:var(--text-secondary); font-size:0.92rem;">تم منع هذا الحساب من الوصول إلى موقع تغفيلات من قِبل الإدارة.</p>
+
+      <div class="ban-info-box">
+        <div class="ban-info-row">
+          <span style="color:var(--text-muted);">الحساب</span>
+          <strong id="ban-user-email" style="direction:ltr;">—</strong>
+        </div>
+        <div class="ban-info-row">
+          <span style="color:var(--text-muted);">سبب الحظر</span>
+          <strong id="ban-reason-text" style="color:#fecdd3;">—</strong>
+        </div>
+        <div class="ban-info-row">
+          <span style="color:var(--text-muted);">مدة الحظر</span>
+          <strong id="ban-duration-text">—</strong>
+        </div>
+      </div>
+
+      <div class="ban-countdown" id="ban-countdown">—</div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" id="ban-logout-btn" class="btn btn-secondary">تبديل الحساب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4) Main Authenticated App Shell
+       ====================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="header-brand" id="nav-brand-home">
+          <img src="assets/lock-hero.jpg" alt="تغفيلات" class="header-logo-img" />
+          <div class="header-brand-text">
+            <h1>تغفيلات</h1>
+            <span class="shield-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              حماية نشطة
+            </span>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="التنقل الرئيسي">
+          <button type="button" class="nav-tab active" data-view="gallery" id="tab-gallery-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            الصور
+          </button>
+          <button type="button" class="nav-tab hidden" data-view="admin" id="tab-admin-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            لوحة التحكم
+          </button>
+        </nav>
+
+        <div class="header-user">
+          <div class="user-chip">
+            <span id="header-user-avatar" class="user-avatar" style="background:#0891b2;">م</span>
+            <span id="header-user-name" class="user-name-label">مستخدم</span>
+            <span id="header-role-tag" class="role-tag hidden">المدير</span>
+          </div>
+          <button type="button" id="lock-site-btn" class="btn btn-secondary btn-sm" title="قفل الموقع">قفل</button>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" title="تسجيل الخروج">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- GALLERY VIEW -->
+      <section id="gallery-view">
+        <div class="gallery-toolbar">
+          <div class="gallery-heading">
+            <h2>قائمة التغفيلات</h2>
+            <p>جميع الصور محمية بعلامة مائية باسم حسابك ومنع التقاط الشاشة.</p>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="gallery-search" class="input" placeholder="ابحث عن صورة..." />
+            </div>
+            <button type="button" id="quick-add-photo-btn" class="btn btn-primary btn-sm hidden">+ إضافة صورة</button>
+          </div>
+        </div>
+
+        <div id="filter-pills" class="filter-pills"></div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <!-- ADMIN DASHBOARD VIEW -->
+      <section id="admin-view" class="hidden">
+        <div class="gallery-toolbar">
+          <div class="gallery-heading">
+            <h2>لوحة التحكم</h2>
+            <p>إدارة الصور، حظر المستخدمين أو إلغاء الحظر، ومراقبة إعدادات الحماية.</p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">إجمالي الصور</div>
+            <div id="stat-photos" class="stat-value cyan">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">المستخدمون المسجلون</div>
+            <div id="stat-users" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">المحظورون حالياً</div>
+            <div id="stat-banned" class="stat-value danger">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">محاولات التصوير المرصودة</div>
+            <div id="stat-incidents" class="stat-value warning">0</div>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="photos">إدارة الصور</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="users">المستخدمون والحظر</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="settings">الإعدادات وسجل الحماية</button>
+        </div>
+
+        <!-- Admin Tab 1: Photos -->
+        <div id="admin-tab-photos">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>إضافة صورة جديدة</span>
+            </div>
+            <form id="add-photo-form" class="upload-grid">
+              <div>
+                <div id="photo-dropzone" class="dropzone" tabindex="0">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <div id="dropzone-label">
+                    <strong>اضغط لاختيار صورة أو اسحبها هنا</strong>
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">JPG, PNG, WebP (يتم ضغطها تلقائياً للحفظ السريع)</div>
+                  </div>
+                  <img id="dropzone-preview" class="dropzone-preview hidden" alt="معاينة الصورة" />
+                  <input type="file" id="photo-file-input" accept="image/*" class="hidden" />
+                </div>
+
+                <div class="field-group" style="margin-top:14px; margin-bottom:0;">
+                  <label for="photo-url-input" class="field-label">أو أدخل رابط صورة مباشر (اختياري)</label>
+                  <input type="url" id="photo-url-input" class="input" placeholder="https://example.com/image.jpg" dir="ltr" />
+                </div>
+              </div>
+
+              <div>
+                <div class="field-group">
+                  <label for="photo-title-input" class="field-label">عنوان الصورة *</label>
+                  <input type="text" id="photo-title-input" class="input" placeholder="مثال: تغفيلة القهوة في نص الليل" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="photo-category-input" class="field-label">التصنيف</label>
+                  <select id="photo-category-input" class="select">
+                    <option value="تغفيلات أصحاب">تغفيلات أصحاب</option>
+                    <option value="لحظات مضحكة">لحظات مضحكة</option>
+                    <option value="مواقف مفاجئة">مواقف مفاجئة</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="photo-desc-input" class="field-label">وصف قصير (اختياري)</label>
+                  <textarea id="photo-desc-input" class="textarea" placeholder="اكتب قصة التغفيلة باختصار..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">إضافة الصورة إلى تغفيلات</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>الصور الحالية (<span id="admin-photos-count">0</span>)</span>
+            </div>
+            <div id="admin-photo-list" class="admin-photo-list"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Users & Bans -->
+        <div id="admin-tab-users" class="hidden">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>قائمة المستخدمين وإدارة الحظر</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>المستخدم</th>
+                    <th>الصلاحية</th>
+                    <th>الحالة</th>
+                    <th>السبب / المدة المتبقية</th>
+                    <th>الإجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Settings & Security Log -->
+        <div id="admin-tab-settings" class="hidden">
+          <div class="panel-card">
+            <div class="panel-title"><span>إعدادات الحماية والدخول</span></div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">درع إخفاء الشاشة عند مغادرة النافذة</div>
+                <div class="setting-desc">إخفاء الصور فوراً عند التبديل إلى برنامج تصوير أو تبويب آخر.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-blur-shield" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">العلامة المائية الديناميكية</div>
+                <div class="setting-desc">عرض اسم وبريد المستخدم بشكل متحرك فوق كل صورة لتتبع أي تسريب.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-watermark" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">حظر اختصارات التصوير وأدوات المطور</div>
+                <div class="setting-desc">منع PrintScreen و Ctrl+S و Ctrl+P و F12 وكليك يمين.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setting-shortcuts" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div style="margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+              <div>
+                <label for="setting-site-password" class="field-label">كلمة مرور الموقع</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="setting-site-password" class="input" dir="ltr" />
+                  <button type="button" id="save-password-btn" class="btn btn-secondary">حفظ</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="setting-google-client-id" class="field-label">Google OAuth Client ID (اختياري للربط الحقيقي)</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="setting-google-client-id" class="input" placeholder="xxxxx.apps.googleusercontent.com" dir="ltr" />
+                  <button type="button" id="save-google-btn" class="btn btn-secondary">ربط</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>سجل محاولات التصوير</span>
+              <button type="button" id="clear-logs-btn" class="btn btn-ghost btn-sm">مسح السجل</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الوقت</th>
+                    <th>المستخدم</th>
+                    <th>الحدث المرصود</th>
+                  </tr>
+                </thead>
+                <tbody id="logs-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Google Account Picker (instant working sign-in & test accounts)
+       ====================================================================== -->
+  <div id="google-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg width="22" height="22" viewBox="0 0 48 48">
+            <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+            <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+            <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+            <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+          </svg>
+          <h3>اختر حساب Google</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-google-modal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:14px;">
+        وضع تجريبي فوري لاختبار تسجيل الدخول ولوحة التحكم والحظر (يمكنك ربط Google OAuth الحقيقي من الإعدادات):
+      </p>
+
+      <div id="google-acct-list" class="google-acct-list"></div>
+
+      <form id="custom-google-form" style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--text-secondary); margin-bottom:10px;">أو سجل الدخول بحساب آخر:</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <input type="text" id="custom-google-name" class="input" placeholder="الاسم" required />
+          <input type="email" id="custom-google-email" class="input" placeholder="name@gmail.com" dir="ltr" required />
+        </div>
+        <button type="submit" class="btn btn-secondary btn-block btn-sm">متابعة بهذا الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Ban User (Reason + Duration)
+       ====================================================================== -->
+  <div id="ban-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>حظر مستخدم</h3>
+        <button type="button" class="icon-btn" id="close-ban-modal" aria-label="إغلاق">✕</button>
+      </div>
+
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+        سيتم منع <strong id="ban-target-name" style="color:var(--text-primary);"></strong> من دخول الموقع فوراً.
+      </p>
+
+      <form id="ban-user-form">
+        <div class="field-group">
+          <label for="ban-reason-input" class="field-label">سبب الحظر *</label>
+          <textarea id="ban-reason-input" class="textarea" placeholder="اكتب سبب الحظر بوضوح..." required></textarea>
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" data-reason="محاولة التقاط شاشة">محاولة التقاط شاشة</button>
+            <button type="button" class="chip-btn" data-reason="تسريب صور من الموقع">تسريب صور</button>
+            <button type="button" class="chip-btn" data-reason="مخالفة قوانين تغفيلات">مخالفة القوانين</button>
+            <button type="button" class="chip-btn" data-reason="سلوك غير لائق">سلوك غير لائق</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="ban-duration-select" class="field-label">مدة الحظر</label>
+          <select id="ban-duration-select" class="select">
+            <option value="15m">15 دقيقة</option>
+            <option value="1h">ساعة واحدة</option>
+            <option value="6h">6 ساعات</option>
+            <option value="24h" selected>24 ساعة (يوم واحد)</option>
+            <option value="3d">3 أيام</option>
+            <option value="7d">7 أيام (أسبوع)</option>
+            <option value="30d">30 يوماً (شهر)</option>
+            <option value="permanent">حظر دائم</option>
+            <option value="custom">مدة مخصصة (بالساعات)</option>
+          </select>
+        </div>
+
+        <div id="custom-hours-wrap" class="field-group hidden">
+          <label for="ban-custom-hours" class="field-label">عدد الساعات</label>
+          <input type="number" id="ban-custom-hours" class="input" min="1" max="8760" value="12" />
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+          <button type="button" id="cancel-ban-btn" class="btn btn-secondary">إلغاء</button>
+          <button type="submit" class="btn btn-danger">تأكيد الحظر</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Modal: Protected Lightbox Viewer
+       ====================================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop hidden">
+    <div class="lightbox-card">
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="الصورة السابقة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <div id="lightbox-watermark" class="watermark-layer"></div>
+        <div class="media-shield-glass"></div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="الصورة التالية">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-footer">
+        <div>
+          <h3 id="lightbox-title" style="font-size:1.1rem; font-weight:800;"></h3>
+          <p id="lightbox-desc" style="font-size:0.86rem; color:var(--text-secondary);"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="lightbox-category" class="cat-badge"></span>
+          <button type="button" id="close-lightbox-btn" class="btn btn-secondary btn-sm">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
